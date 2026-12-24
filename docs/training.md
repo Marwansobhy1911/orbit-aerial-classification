@@ -69,6 +69,6 @@ outputs/
   test_preds/<model>.npy
 ```
 
-Use the model keys shown in the training commands. The app checks six images per fold against saved out-of-fold vectors. Keep the training JPGs in `Data/` for this check. The test arrays are only needed for offline ensemble scripts. An optional local `src/orbit_convnext.json` can identify alternate ConvNeXt checkpoints from the original team setup. Fresh training runs use their own out-of-fold references.
+Use the model keys shown in the training commands. The app checks six images per fold against saved out-of-fold vectors. Keep the training JPGs in `Data/` for this check. The test arrays are only needed for offline ensemble scripts. Fresh training runs use their own out-of-fold references.
 
 Without a fold file, ORBIT runs in preview mode. Inference needs at least one verified fold for every architecture. Check for **5/5 folds** in each row before comparing a full run with the report. Only use trusted local checkpoints and caches.

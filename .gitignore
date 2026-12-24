@@ -16,6 +16,7 @@
 *.err
 *.zip
 *.pdf
+!docs/Project_Report_T19.pdf
 
 # Machine-specific files
 .env*
