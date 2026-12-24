@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 260" width="1200" height="260" role="img" aria-label="ORBIT aerial scene classification">
+<defs>
+<linearGradient id="sky"><stop stop-color="#050c1a"/><stop offset="1" stop-color="#10294a"/></linearGradient>
+<radialGradient id="earth" cx=".26" cy=".17" r=".83"><stop stop-color="#3f9cd1"/><stop offset=".4" stop-color="#174f8a"/><stop offset="1" stop-color="#060f22"/></radialGradient>
+<pattern id="stars" width="161" height="91" patternUnits="userSpaceOnUse"><path fill="#b2daff" d="M24 14h1v1h-1zM125 57h2v2h-2zM68 81h1v1h-1zM103 17h1v1h-1z"/></pattern>
+</defs>
+<rect width="1200" height="260" rx="18" fill="url(#sky)"/><rect width="1200" height="260" fill="url(#stars)" opacity=".55"/>
+<g transform="translate(940 198) rotate(-23)" stroke="#85e5ff" fill="none">
+<circle r="174" fill="url(#earth)" stroke-width="3"/>
+<g opacity=".35"><ellipse rx="80" ry="174"/><ellipse rx="144" ry="174"/><path d="M0 -174V174M-174 0H174M-155 -78Q0 -38 155 -78M-111 -134Q0 -109 111 -134"/></g>
+<path d="M-175 -10 C-408 -4 -282 84 25 64 S395 -16 172 -16" stroke-width="2"/>
+<circle cx="-213" cy="53" r="7" fill="#fff"/><circle cx="-213" cy="53" r="15" opacity=".6"/>
+</g>
+<g font-family="Segoe UI,Arial,sans-serif" fill="white"><text x="65" y="59" font-size="17" letter-spacing="4" fill="#88dfff">TEAM T19  /  FCIS 2026</text><text x="59" y="157" font-weight="700" font-size="100" letter-spacing="14">ORBIT</text><text x="65" y="211" font-size="31" fill="#c3def5">Aerial scene classification</text></g></svg>

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#030811">
+<title>Orbit · Aerial scene classifier</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/style.css">
+<script defer src="/earth.js"></script>
+<script type="module" src="/app.js"></script>
+</head><body>
+<main>
+<div class="orb night">
+<canvas class="universe" aria-hidden="true"></canvas><div class="fade"></div>
+<div class="frame">
+<div class="globe" role="group" aria-label="Rotate Earth with the buttons or arrow keys"><div class="rotate"><button aria-label="Rotate west">←</button><span>Drag to rotate</span><button aria-label="Rotate east">→</button></div></div>
+<div class="mast"><div class="mark"></div><nav><button class="navitem about" aria-label="How it works">How it works</button><button class="navitem outline models">Models <span class="modelstatus" role="status"><i class="live"></i><span class="counter">Loading</span></span></button></nav></div>
+<div class="intro">
+<div class="kicker"><i class="dash"></i>Aerial scene classifier</div>
+<div class="title"><h1 class="screenhead">Earth in <br><em>focus.</em></h1></div>
+<div class="startup" hidden>
+ <div class="split"><strong>Starting Orbit…</strong><b></b></div>
+ <div class="track" role="progressbar" aria-label="Model files checked" aria-valuemin="0" aria-valuemax="100"><i></i></div>
+ <div class="small"><span class="checked"></span><span class="early">You can choose images now.</span></div>
+</div>
+<div class="minor">Classify one or more aerial photos on this device and download your results as a CSV.</div>
+<div class="row"><button class="solid upload">Upload images</button><span class="small upload-hint"><span>or drop files here</span>JPG or PNG · Up to 12 MB each</span></div>
+</div>
+<div class="shelves"><div class="small split"><div class="sample-tools"><span class="sample-label">Try a sample</span><button class="textlink run-all" hidden>Run all</button></div><span class="file-note" role="status">Starting locally…</span></div><div class="samples"></div></div>
+</div>
+
+<div class="decision" hidden>
+<div class="mast"><div class="mark"></div><button class="navitem outline back">← New images</button></div>
+<div class="compare"><div class="snap"><img alt="Selected aerial image" hidden><small dir="auto"></small></div>
+<div class="detail"><div class="sr announcement" role="status"></div>
+<div class="running"><div class="busytext"><span class="spinner"></span><span class="busytitle"></span></div><div class="small busydetail"></div><button class="textlink models">View models</button></div>
+<div class="answer" hidden><div class="kicker">Predicted scene</div><div class="predtitle"></div>
+<div class="row"><span class="small">Confidence</span><span class="value"></span></div><div class="track"><i></i></div>
+<div class="switches" role="group" aria-label="Prediction details"><button aria-pressed="true">Compare models</button><button aria-pressed="false">Top 5 scenes</button></div>
+<div class="list" role="list"></div><div class="small meta"><span class="summary"></span> · <button class="models">Model details</button></div><div class="download-row"><button class="solid save-one">Download CSV ↓</button><span class="small saved-one" role="status"></span></div><div><div class="changes warning" role="status" hidden>Models updated or server restarted. <button class="textlink rerun">Analyze again</button></div></div></div>
+<div class="failure" role="alert" hidden><div class="kicker">Analysis unavailable</div><p class="problem"></p><div class="row"><button class="second retry">Try again</button><button class="textlink models">View models</button></div></div>
+</div></div></div>
+<section class="batch" hidden aria-label="Batch analysis">
+ <div class="mast"><div class="mark"></div><button class="navitem outline cancel">← New images</button></div>
+ <div class="results">
+  <div class="kicker"><i class="dash"></i>Batch analysis</div>
+  <div class="split batch-title"><h2>Preparing images</h2><button class="solid save" disabled>Download CSV ↓</button></div>
+  <div class="track progress" role="progressbar" aria-label="Images analyzed" aria-valuemin="0"><i></i></div>
+  <div class="split small"><span class="batch-note"></span><div class="sr progress-note" role="status"></div><button class="textlink models">Model details</button></div>
+  <div class="batch-changes warning" role="status" hidden>Models updated or server restarted. <button class="textlink repeat">Analyze again</button></div>
+  <div class="batch-error warning" role="alert" hidden><span></span> <button class="textlink restart">Run again</button> <button class="textlink exclude" hidden>Remove this image and continue</button></div>
+  <div class="batch-table" role="table" aria-label="Predictions">
+   <div class="batch-line small" role="row"><span role="columnheader">Image</span><span role="columnheader">Prediction</span><span role="columnheader">Confidence</span></div>
+   <div class="batch-rows" role="rowgroup" tabindex="0" aria-label="Image results"></div>
+  </div>
+  <div class="small format"></div><div class="small saved-batch" role="status"></div>
+ </div>
+</section>
+<div class="popup" role="dialog" aria-modal="true" aria-labelledby="dialogTitle" hidden><div class="sheet"><div class="sheet-top"><strong id="dialogTitle"></strong><button class="circle close" aria-label="Close">✕</button></div><div class="inside"></div></div></div>
+<input type="file" multiple accept=".jpg,.jpeg,.png,image/png,image/jpeg" hidden>
+<div class="dragging" hidden>Drop images to analyze</div>
+
+</div>
+</main>
+</body></html>
