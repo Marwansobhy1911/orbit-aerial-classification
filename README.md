@@ -1,7 +1,7 @@
 <p align="center"><img src="docs/orbit.svg" width="100%" alt="ORBIT | Aerial scene classification by Team T19"></p>
 
 <p align="center">
-  <a href="https://github.com/Marwansobhy1911/orbit-aerial-classification/releases"><strong>Releases</strong></a> &nbsp; &middot; &nbsp;
+  <a href="https://github.com/Marwansobhy1911/orbit-aerial-classification/releases"><strong>Windows download</strong></a> &nbsp; &middot; &nbsp;
   <a href="docs/Project_Report_T19.pdf"><strong>Read the 18-page report</strong></a> &nbsp; &middot; &nbsp;
   <a href="#team-t19">Team</a> &nbsp; &middot; &nbsp; <a href="#results">Results</a> &nbsp; &middot; &nbsp;
   <a href="docs/training.md">Training guide</a> &nbsp; &middot; &nbsp;
@@ -18,6 +18,31 @@ Can a model tell a harbor from a river, or distinguish two neighborhoods by the 
 
 Team T19 built all five architectures from scratch in TensorFlow and Keras for the 2026 Neural Networks course at Ain Shams University. Each architecture trained on five stratified splits, producing 25 checkpoints.
 
+## Run ORBIT on Windows
+
+**[Download ORBIT for Windows x64 · 1.06 GB](https://github.com/Marwansobhy1911/orbit-aerial-classification/releases/download/v1.0.0/ORBIT-v1.0.0-Windows-x64.zip)** &nbsp; · &nbsp; CPU inference &nbsp; · &nbsp; All 25 checkpoints included
+
+1. Download `ORBIT-v1.0.0-Windows-x64.zip` from **Releases**. The GitHub **Code → Download ZIP** archive contains source code only.
+2. Extract the entire ZIP into a short, writable folder. Keep `app` and `runtime` next to `ORBIT.exe`.
+3. Double-click **ORBIT.exe**. Your default browser opens [the local app](http://127.0.0.1:18766/). Wait for **Models** to show **5/5**.
+4. Upload JPG or PNG files, up to 12 MB each. Inspect one prediction or select **Download CSV** for a batch.
+5. To shut down the server, open **Models → Advanced settings → Stop local server**.
+
+The unsigned build targets Windows 10/11 x64 with an AVX-capable CPU. Allow about 3.5 GB of free space for the download and extracted files. It bundles Python and the inference libraries. No GPU, training images or Kaggle login is required.
+
+<details>
+<summary>Verify the download and troubleshoot startup</summary>
+
+In PowerShell, compare the following output with the hash in `SHA256SUMS.txt` on the release page.
+
+```powershell
+Get-FileHash .\ORBIT-v1.0.0-Windows-x64.zip -Algorithm SHA256
+```
+
+Initial loading can take over a minute. If the tab does not open, visit the local address above. If startup fails, inspect `app/orbit.err` and `app/orbit-18766.log`. A missing or damaged checkpoint requires extracting a fresh copy.
+
+</details>
+
 ## Team T19
 
 **Neural Networks · Faculty of Computer and Information Sciences · Ain Shams University · 2026**
@@ -32,6 +57,18 @@ Team T19 built all five architectures from scratch in TensorFlow and Keras for t
 | **Ahmed Eid Awad Ali** | Ensemble evaluation and error analysis | Worked on [error analysis](src/analysis.py), [blend evaluation](src/ensemble_search.py), the [weighted export](src/ensemble.py) and checks on the final submission file. |
 
 The team used the same image IDs, class indices and validation folds across all five architectures. This made it possible to combine predictions for the same image without changing the order of the rows.
+
+### Windows verification
+
+We ran the portable CPU build on **all 1,100 competition test images**. Every label matched both the GPU run and the team's submission CSV. This verifies consistency between implementations. The Kaggle score below measures performance against hidden labels.
+
+| Check | Result |
+| --- | --- |
+| Inference checkpoints loaded | 25 of 25 |
+| Single image | Five model outputs and one blended prediction |
+| Six-image batch | Six CSV rows with preserved IDs |
+| Windows CPU vs. team CSV | 1,100 of 1,100 labels matched |
+| Windows CPU vs. GPU | 1,100 of 1,100 labels matched |
 
 ## What the app shows
 
@@ -50,7 +87,7 @@ image_id,label
 f42050e83730,farmland
 ```
 
-For a full competition export, put the official `test.csv` beside `orbit.py` and select the 1,100 matching images. ORBIT uses the template to restore the original order. For other batches, keep filenames unique and import IDs as text to preserve leading zeros.
+For a full competition export, put the official `test.csv` in `app/` and select the 1,100 matching images. ORBIT uses the template to restore the original order. For other batches, keep filenames unique and import IDs as text to preserve leading zeros.
 
 > **Scope.** ORBIT assigns one scene to the whole image. It cannot draw object boundaries or reject unfamiliar inputs. A ground-level photo can still receive a confident prediction.
 
